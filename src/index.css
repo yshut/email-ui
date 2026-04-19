@@ -1,0 +1,2101 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Noto+Sans+SC:wght@300;400;500;600&family=Caveat:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Glass / Aurora palette */
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-bg-hover: rgba(255, 255, 255, 0.18);
+  --glass-bg-active: rgba(255, 255, 255, 0.24);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --glass-border-strong: rgba(255, 255, 255, 0.5);
+  --glass-blur: blur(20px) saturate(200%);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  --glass-inset: 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+
+  /* Text */
+  --text-primary: rgba(20, 10, 40, 0.92);
+  --text-secondary: rgba(80, 40, 100, 0.65);
+  --text-faint: rgba(80, 40, 100, 0.4);
+
+  /* Accents */
+  --accent-violet: rgba(180, 140, 255, 0.8);
+  --accent-pink: rgba(255, 180, 200, 0.7);
+  --accent-gold: rgba(245, 200, 66, 0.9);
+
+  /* Sizing */
+  --sidebar-width: 220px;
+  --header-height: 56px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: 'Noto Sans SC', 'Crimson Text', serif;
+  background: transparent;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==================== APP LAYOUT ==================== */
+.app-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+  background-image: url('https://i.pinimg.com/1200x/10/f9/54/10f954968b39db902425ee4ca4edbb96.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Dark overlay for readability */
+.app-layout::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 0;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.app-content {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==================== SIDEBAR ==================== */
+.sidebar {
+  width: var(--sidebar-width);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+  z-index: 10;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.logo-icon {
+  color: rgba(245, 200, 66, 0.9);
+  filter: drop-shadow(0 0 6px rgba(245, 200, 66, 0.4));
+}
+
+.logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar-nav {
+  padding: 12px 8px;
+  flex: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Noto Sans SC', sans-serif;
+  transition: all 0.2s ease;
+  margin-bottom: 3px;
+  border: 1px solid transparent;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.nav-item--active {
+  background: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 12px rgba(180, 140, 255, 0.15);
+}
+
+.sidebar-bottom {
+  padding: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  margin-top: 8px;
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.user-email {
+  flex: 1;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+
+.logout-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.logout-btn:hover {
+  color: rgba(255, 180, 200, 0.8);
+  background: rgba(255, 180, 200, 0.1);
+}
+
+/* ==================== HEADER ==================== */
+.app-header {
+  height: var(--header-height);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px) saturate(200%);
+  -webkit-backdrop-filter: blur(20px) saturate(200%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 5;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
+}
+
+.header-title h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Ant buttons in header */
+.header-actions .ant-btn-primary {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  border-radius: var(--radius-sm) !important;
+  font-family: 'Noto Sans SC', sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s !important;
+}
+
+.header-actions .ant-btn-primary:hover {
+  background: rgba(255, 255, 255, 0.3) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.header-actions .ant-btn-default {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  border-radius: var(--radius-sm) !important;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s !important;
+}
+
+.header-actions .ant-btn-default:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+.lang-btn {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  border-radius: var(--radius-sm) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s !important;
+}
+
+.lang-btn:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* ==================== MAIL LAYOUT (Glasst) ==================== */
+.mail-layout {
+  display: flex;
+  height: calc(100vh - var(--header-height));
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+}
+
+/* Mail list panel — glass card */
+.mail-list-panel {
+  width: 340px;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.mail-list-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.mail-count {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: 'Caveat', cursive;
+  font-style: italic;
+}
+
+.mail-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.mail-list-empty,
+.mail-list-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 14px;
+  font-family: 'Caveat', cursive;
+  font-style: italic;
+}
+
+/* ==================== MAIL ITEM (Glasst) ==================== */
+.mail-item {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+  background: transparent;
+}
+
+.mail-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mail-item--selected {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-left: 3px solid rgba(245, 200, 66, 0.7);
+}
+
+.mail-item-from {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.unread-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(180, 140, 255, 0.85);
+  flex-shrink: 0;
+  box-shadow: 0 0 6px rgba(180, 140, 255, 0.5);
+}
+
+.from-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+
+.mail-item--unread .from-text {
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.mail-item-subject {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 5px;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+
+.mail-item-preview {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: 'Caveat', cursive;
+}
+
+.mail-item-time {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.35);
+  font-family: 'Caveat', cursive;
+}
+
+/* ==================== MAIL DETAIL PANEL (Glasst) ==================== */
+.mail-detail-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ==================== MAIL VIEW / LETTER READ (Glasst) ==================== */
+.letter-read {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.letter-read-topbar {
+  display: flex;
+  align-items: center;
+  padding: 8px 14px;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.letter-back-btn {
+  color: rgba(255, 255, 255, 0.45) !important;
+  border-radius: var(--radius-sm) !important;
+  transition: all 0.2s !important;
+}
+
+.letter-back-btn:hover {
+  color: rgba(255, 255, 255, 0.85) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.letter-read-actions { margin-left: auto; }
+
+.letter-delete-btn {
+  color: rgba(255, 180, 180, 0.5) !important;
+  border-radius: var(--radius-sm) !important;
+  transition: all 0.2s !important;
+}
+
+.letter-delete-btn:hover {
+  color: rgba(255, 160, 160, 0.9) !important;
+  background: rgba(255, 160, 160, 0.1) !important;
+}
+
+/* Empty state */
+.letter-read-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 16px;
+}
+
+.empty-mail-icon {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.empty-hint {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.35);
+  font-family: 'Caveat', cursive;
+  font-style: italic;
+}
+
+/* Received letter card */
+.received-letter {
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+  padding: 0 32px;
+}
+
+/* Wax seal */
+.wax-seal {
+  position: absolute;
+  top: 28px;
+  right: 36px;
+  width: 48px;
+  height: 48px;
+  z-index: 5;
+}
+
+.seal-inner {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #c04040, #8b2020);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 3px 10px rgba(139, 32, 32, 0.5),
+    inset 0 1px 3px rgba(255,255,255,0.2),
+    inset 0 -2px 4px rgba(0,0,0,0.2);
+  transform: rotate(12deg);
+}
+
+.seal-inner svg { opacity: 0.9; }
+
+/* Received header */
+.received-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-top: 32px;
+  margin-bottom: 14px;
+  gap: 12px;
+}
+
+.received-from-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.from-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(180, 140, 255, 0.8), rgba(200, 100, 180, 0.8));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 2px 12px rgba(180, 140, 255, 0.3);
+  font-family: 'Caveat', cursive;
+}
+
+.from-details { display: flex; flex-direction: column; gap: 3px; }
+
+.from-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: 'Noto Sans SC', sans-serif;
+}
+
+.from-meta {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+  font-family: 'Caveat', cursive;
+}
+
+.received-date {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.date-main {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: 'Caveat', cursive;
+}
+
+.date-sub {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.35);
+  font-style: italic;
+  font-family: 'Caveat', cursive;
+}
+
+/* Subject */
+.received-subject {
+  font-size: 26px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.3;
+  margin-bottom: 14px;
+  letter-spacing: 0.5px;
+  font-family: 'Playfair Display', serif;
+}
+
+/* Divider */
+.letter-divider {
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.15) 80%,
+    transparent 100%
+  );
+  margin-bottom: 18px;
+}
+
+/* Body */
+.received-body-wrapper {
+  padding-bottom: 24px;
+}
+
+.letter-body-greeting {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.55);
+  font-style: italic;
+  margin-bottom: 12px;
+  font-family: 'Caveat', cursive;
+}
+
+.received-body {
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  line-height: 38px;
+  color: rgba(255, 255, 255, 0.8);
+  white-space: pre-wrap;
+  word-break: break-word;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 36px,
+    rgba(255, 255, 255, 0.07) 37px,
+    rgba(255, 255, 255, 0.07) 38px
+  );
+  background-attachment: local;
+  padding: 4px 0;
+  margin: 0;
+}
+
+/* Footer */
+.received-footer {
+  padding: 16px 0 28px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.footer-end-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.end-ornament {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.footer-sign-off {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.5);
+  font-style: italic;
+  text-align: right;
+  line-height: 1.5;
+}
+
+/* ==================== COMPOSE / LETTER MODAL (Glass) ==================== */
+.letter-modal-root .ant-modal-content {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  width: auto !important;
+  max-width: none !important;
+}
+
+.letter-modal-root .ant-modal-mask {
+  background: rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(4px);
+}
+
+.letter-modal-root .ant-modal-wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* The glass card */
+.letter-card {
+  width: 560px;
+  max-width: 95vw;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3), var(--glass-inset);
+  padding: 0 32px 28px;
+  position: relative;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Force all text inside the card to be readable on glass bg */
+.letter-card input,
+.letter-card textarea,
+.letter-card .ant-select .ant-select-selector,
+.letter-card .ant-select .ant-select-selection-placeholder,
+.letter-card .ant-select .ant-select-selection-item,
+.letter-card .ant-input,
+.letter-card .ant-input::placeholder {
+  color: rgba(255, 255, 255, 0.92) !important;
+  background: transparent !important;
+}
+
+.letter-card input::placeholder,
+.letter-card textarea::placeholder {
+  color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.letter-card .ant-select-dropdown,
+.letter-card .ant-select-item {
+  background: rgba(20, 10, 40, 0.92) !important;
+  backdrop-filter: blur(16px);
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.letter-card .ant-select-item-option-active:not(.ant-select-item-option-disabled) {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.letter-card .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+  background: rgba(180, 140, 255, 0.2) !important;
+}
+
+.letter-card .ant-select-arrow,
+.letter-card .ant-select-clear {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Decorative top/bottom edge lines */
+.letter-edge-top,
+.letter-edge-bottom {
+  height: 3px;
+  margin: 0 -32px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(180, 140, 255, 0.4) 15%,
+    rgba(180, 140, 255, 0.6) 50%,
+    rgba(180, 140, 255, 0.4) 85%,
+    transparent 100%
+  );
+}
+
+.letter-edge-top {
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  margin-bottom: 20px;
+}
+
+.letter-edge-bottom {
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  margin-top: 16px;
+}
+
+/* Header */
+.letter-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.letter-stamp {
+  width: 56px;
+  height: 56px;
+  border: 2.5px solid rgba(180, 140, 255, 0.6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-12deg);
+  opacity: 0.85;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.stamp-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Courier New', monospace;
+  font-size: 8px;
+  font-weight: 900;
+  color: rgba(180, 140, 255, 0.9);
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+}
+
+.stamp-inner span:last-child { font-size: 10px; }
+
+.letter-title-group { flex: 1; }
+
+.letter-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0 0 2px;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.letter-subtitle {
+  font-family: 'Caveat', cursive;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.45);
+  margin: 0;
+  font-style: italic;
+}
+
+/* Fields */
+.letter-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.letter-field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 7px;
+}
+
+.field-label {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.4);
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-family: 'Caveat', cursive;
+  font-weight: 600;
+}
+
+.letter-to-input { flex: 1; }
+
+.letter-to-input .ant-select-selector {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 4px !important;
+  font-family: 'Caveat', cursive !important;
+  font-size: 18px !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  min-height: unset !important;
+  height: auto !important;
+}
+
+.letter-to-input .ant-select-selection-search-input {
+  font-family: 'Caveat', cursive !important;
+  font-size: 18px !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.letter-to-input .ant-select-selection-placeholder {
+  font-family: 'Caveat', cursive !important;
+  font-size: 18px !important;
+  color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.letter-to-input .ant-select-selection-item {
+  font-family: 'Caveat', cursive !important;
+  font-size: 18px !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.letter-to-input .ant-select-dropdown {
+  background: rgba(20, 10, 40, 0.9) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3) !important;
+}
+
+.letter-to-input .ant-select-item {
+  font-family: 'Caveat', cursive !important;
+  font-size: 16px !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  padding: 6px 12px !important;
+}
+
+.letter-to-input .ant-select-item-option-active {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.letter-to-input .ant-select-item-option-selected {
+  background: rgba(180, 140, 255, 0.15) !important;
+  font-weight: 700 !important;
+}
+
+.letter-subject-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: 'Caveat', cursive;
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 0 4px;
+}
+
+.letter-subject-input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+  font-style: italic;
+}
+
+/* Letter body */
+.letter-body-wrapper { margin-top: 8px; }
+
+.letter-greeting {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 8px;
+  font-style: italic;
+  font-family: 'Caveat', cursive;
+}
+
+.letter-body {
+  width: 100%;
+  height: 220px;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  line-height: 36px;
+  color: rgba(255, 255, 255, 0.85);
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 34px,
+    rgba(255, 255, 255, 0.08) 35px,
+    rgba(255, 255, 255, 0.08) 36px
+  );
+  background-attachment: local;
+  padding: 4px 2px;
+  box-sizing: border-box;
+}
+
+.letter-body::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+  font-style: italic;
+}
+
+/* Footer */
+.letter-footer {
+  margin-top: 12px;
+  position: relative;
+}
+
+.letter-footer-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.45);
+  font-style: italic;
+  font-family: 'Caveat', cursive;
+}
+
+.footer-sincerely { white-space: nowrap; }
+
+.footer-signature-wrapper {
+  flex: 1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 2px;
+}
+
+.footer-dash {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.2);
+}
+
+/* Ink decoration */
+.ink-splatter {
+  position: absolute;
+  right: 20px;
+  bottom: -4px;
+  pointer-events: none;
+}
+
+.ink-drop {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(180, 140, 255, 0.1);
+}
+
+.ink-drop-1 {
+  width: 12px; height: 8px;
+  right: 0; bottom: 0;
+}
+
+.ink-drop-2 {
+  width: 6px; height: 6px;
+  right: 14px; bottom: 2px;
+  background: rgba(180, 140, 255, 0.06);
+}
+
+/* Handwriting font utility */
+.handwriting { font-family: 'Caveat', cursive; }
+
+/* Action buttons */
+.letter-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.letter-btn-cancel {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: rgba(255, 255, 255, 0.6) !important;
+  border-radius: var(--radius-md) !important;
+  font-family: 'Caveat', cursive !important;
+  font-size: 16px !important;
+  padding: 6px 18px !important;
+  transition: all 0.2s !important;
+}
+
+.letter-btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.letter-send-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(180, 140, 255, 0.25);
+  border: 1px solid rgba(180, 140, 255, 0.4);
+  color: rgba(255, 255, 255, 0.92);
+  padding: 8px 22px;
+  border-radius: var(--radius-md);
+  font-family: 'Caveat', cursive;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  letter-spacing: 0.5px;
+}
+
+.letter-send-btn:hover:not(:disabled) {
+  background: rgba(180, 140, 255, 0.4);
+  border-color: rgba(180, 140, 255, 0.6);
+  transform: scale(1.04) translateY(-2px);
+  box-shadow: 0 8px 24px rgba(180, 140, 255, 0.2);
+}
+
+.letter-send-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.letter-send-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.send-loading { font-style: italic; }
+
+/* ==================== SETTINGS ==================== */
+.settings-page {
+  padding: 32px;
+  font-family: 'Caveat', cursive;
+}
+
+.settings-page h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 16px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ==================== SCROLLBAR ==================== */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.25); }
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.spin { animation: spin 1s linear infinite; }
+
+/* ==================== ANT MESSAGE ==================== */
+.ant-message-notice-content {
+  background: rgba(30, 20, 60, 0.92) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-family: 'Noto Sans SC', sans-serif !important;
+}
+
+/* ==================== LOGIN PAGE ==================== */
+.pure-login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url('https://i.pinimg.com/1200x/10/f9/54/10f954968b39db902425ee4ca4edbb96.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dark overlay */
+.pure-login-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 0;
+}
+
+/* Card */
+.pure-login-card {
+  width: 380px;
+  padding: 40px 35px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  color: #ffffff;
+  position: relative;
+  z-index: 1;
+  animation: pure-fadeIn 0.8s ease-out;
+}
+
+@keyframes pure-fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pure-login-card h2 {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 30px;
+  letter-spacing: 2px;
+  font-weight: 500;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Error */
+.pure-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(220, 80, 80, 0.25);
+  border: 1px solid rgba(220, 80, 80, 0.5);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  color: #ffcccc;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.pure-error-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #ffcccc;
+  font-size: 18px;
+  line-height: 1;
+  padding: 0;
+  margin-left: 8px;
+}
+
+/* Input groups */
+.pure-input-group {
+  margin-bottom: 25px;
+}
+
+.pure-input-group input {
+  width: 100%;
+  padding: 15px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  font-size: 16px;
+  color: #ffffff;
+  outline: none;
+  transition: all 0.3s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.pure-input-group input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.pure-input-group input:focus {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Options row */
+.pure-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  font-size: 14px;
+}
+
+.pure-options label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #ffffff;
+}
+
+.pure-options input[type="checkbox"] {
+  margin-right: 8px;
+  cursor: pointer;
+  accent-color: rgba(255, 255, 255, 0.6);
+}
+
+.pure-options a {
+  color: #ffffff;
+  text-decoration: none;
+  transition: 0.3s;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.pure-options a:hover {
+  text-decoration: underline;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Submit button */
+.pure-login-btn {
+  width: 100%;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  font-size: 18px;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.pure-login-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.pure-login-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  transition: transform 0.1s;
+}
+
+.pure-login-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Toggle link */
+.pure-toggle {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 18px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.pure-toggle a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.pure-toggle a:hover {
+  text-decoration: underline;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ==================== COMPOSE / LETTER MODAL ==================== */
+
+/* Root: hide default ant modal chrome */
+.letter-modal-root .ant-modal-content {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  width: auto !important;
+  max-width: none !important;
+}
+
+.letter-modal-root .ant-modal-mask {
+  background: rgba(20, 10, 40, 0.5) !important;
+  backdrop-filter: blur(3px);
+}
+
+.letter-modal-root .ant-modal-wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* The glass card */
+.letter-card {
+  width: 560px;
+  max-width: 95vw;
+  /* Apple glassmorphism */
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-radius: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.18),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  padding: 0 32px 28px;
+  position: relative;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Force all text inside the card to be readable on glass bg */
+.letter-card input,
+.letter-card textarea,
+.letter-card .ant-select .ant-select-selector,
+.letter-card .ant-select .ant-select-selection-placeholder,
+.letter-card .ant-select .ant-select-selection-item,
+.letter-card .ant-input,
+.letter-card .ant-input::placeholder {
+  color: rgba(255, 255, 255, 0.92) !important;
+  background: transparent !important;
+}
+
+.letter-card input::placeholder,
+.letter-card textarea::placeholder {
+  color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.letter-card .ant-select-dropdown,
+.letter-card .ant-select-item {
+  background: rgba(20, 10, 40, 0.92) !important;
+  backdrop-filter: blur(16px);
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.letter-card .ant-select-item-option-active:not(.ant-select-item-option-disabled) {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.letter-card .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+  background: rgba(180, 140, 255, 0.2) !important;
+}
+
+.letter-card .ant-select-arrow,
+.letter-card .ant-select-clear {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Decorative top/bottom edge lines */
+.letter-edge-top,
+.letter-edge-bottom {
+  height: 3px;
+  margin: 0 -32px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(139, 69, 19, 0.3) 15%,
+    rgba(139, 69, 19, 0.5) 50%,
+    rgba(139, 69, 19, 0.3) 85%,
+    transparent 100%
+  );
+}
+
+.letter-edge-top {
+  margin-top: 0;
+  border-radius: 32px 32px 0 0;
+  margin-bottom: 20px;
+}
+
+.letter-edge-bottom {
+  margin-bottom: 0;
+  border-radius: 0 0 32px 32px;
+  margin-top: 16px;
+}
+
+/* Header */
+.letter-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.letter-stamp {
+  width: 56px;
+  height: 56px;
+  border: 2.5px solid rgba(139, 69, 19, 0.7);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-12deg);
+  opacity: 0.85;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.stamp-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Courier New', monospace;
+  font-size: 8px;
+  font-weight: 900;
+  color: rgba(139, 69, 19, 0.9);
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+}
+
+.stamp-inner span:last-child {
+  font-size: 10px;
+}
+
+.letter-title-group { flex: 1; }
+
+.letter-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: rgba(90, 50, 20, 0.9);
+  margin: 0 0 2px;
+  letter-spacing: 1px;
+}
+
+.letter-subtitle {
+  font-family: 'Caveat', cursive;
+  font-size: 16px;
+  color: rgba(139, 90, 60, 0.6);
+  margin: 0;
+  font-style: italic;
+}
+
+/* Fields */
+.letter-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.letter-field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(139, 69, 19, 0.2);
+  padding-bottom: 6px;
+}
+
+.field-label {
+  font-size: 18px;
+  color: rgba(139, 90, 60, 0.6);
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.letter-to-input {
+  flex: 1;
+}
+
+.letter-to-input .ant-select-selector {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 4px !important;
+  font-family: 'Caveat', cursive !important;
+  font-size: 18px !important;
+  color: rgba(60, 30, 15, 0.9) !important;
+  min-height: unset !important;
+  height: auto !important;
+}
+
+.letter-to-input .ant-select-selection-search-input {
+  font-family: 'Caveat', cursive !important;
+  font-size: 18px !important;
+  color: rgba(60, 30, 15, 0.9) !important;
+}
+
+.letter-to-input .ant-select-selection-placeholder {
+  font-family: 'Caveat', cursive !important;
+  font-size: 18px !important;
+  color: rgba(139, 90, 60, 0.35) !important;
+}
+
+.letter-to-input .ant-select-selection-item {
+  font-family: 'Caveat', cursive !important;
+  font-size: 18px !important;
+  color: rgba(60, 30, 15, 0.9) !important;
+}
+
+.letter-to-input .ant-select-dropdown {
+  background: rgba(255, 248, 240, 0.95) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(139, 69, 19, 0.15) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12) !important;
+}
+
+.letter-to-input .ant-select-item {
+  font-family: 'Caveat', cursive !important;
+  font-size: 16px !important;
+  color: rgba(60, 30, 15, 0.8) !important;
+  padding: 6px 12px !important;
+}
+
+.letter-to-input .ant-select-item-option-active {
+  background: rgba(139, 69, 19, 0.06) !important;
+}
+
+.letter-to-input .ant-select-item-option-selected {
+  background: rgba(139, 69, 19, 0.1) !important;
+  font-weight: 700 !important;
+}
+
+.letter-subject-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: 'Caveat', cursive;
+  font-size: 18px;
+  color: rgba(60, 30, 15, 0.85);
+  padding: 0 4px;
+}
+
+.letter-subject-input::placeholder {
+  color: rgba(139, 90, 60, 0.35);
+  font-style: italic;
+}
+
+/* Letter body wrapper */
+.letter-body-wrapper {
+  margin-top: 8px;
+}
+
+.letter-greeting {
+  font-size: 20px;
+  color: rgba(100, 60, 30, 0.7);
+  margin-bottom: 8px;
+  font-style: italic;
+}
+
+.letter-body {
+  width: 100%;
+  height: 220px;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  line-height: 36px;
+  color: rgba(44, 30, 22, 0.9);
+  /* Horizontal lines like notebook paper */
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 34px,
+    rgba(139, 69, 19, 0.18) 35px,
+    rgba(139, 69, 19, 0.18) 36px
+  );
+  background-attachment: local;
+  padding: 4px 2px;
+  box-sizing: border-box;
+}
+
+.letter-body::placeholder {
+  color: rgba(139, 90, 60, 0.3);
+  font-style: italic;
+}
+
+/* Footer */
+.letter-footer {
+  margin-top: 12px;
+  position: relative;
+}
+
+.letter-footer-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  color: rgba(100, 60, 30, 0.6);
+  font-style: italic;
+}
+
+.footer-sincerely { white-space: nowrap; }
+
+.footer-signature-wrapper {
+  flex: 1;
+  border-bottom: 1px solid rgba(139, 69, 19, 0.3);
+  padding-bottom: 2px;
+}
+
+.footer-dash {
+  font-size: 20px;
+  color: rgba(139, 69, 19, 0.4);
+}
+
+/* Ink splatter decoration */
+.ink-splatter {
+  position: absolute;
+  right: 20px;
+  bottom: -4px;
+  pointer-events: none;
+}
+
+.ink-drop {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(80, 40, 20, 0.12);
+}
+
+.ink-drop-1 {
+  width: 12px;
+  height: 8px;
+  right: 0;
+  bottom: 0;
+}
+
+.ink-drop-2 {
+  width: 6px;
+  height: 6px;
+  right: 14px;
+  bottom: 2px;
+  background: rgba(80, 40, 20, 0.08);
+}
+
+/* Handwriting font utility */
+.handwriting {
+  font-family: 'Caveat', cursive;
+}
+
+/* Action buttons */
+.letter-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.letter-btn-cancel {
+  background: rgba(255, 255, 255, 0.3) !important;
+  border: 1px solid rgba(139, 69, 19, 0.25) !important;
+  color: rgba(100, 60, 30, 0.7) !important;
+  border-radius: 16px !important;
+  font-family: 'Caveat', cursive !important;
+  font-size: 16px !important;
+  padding: 6px 18px !important;
+  transition: all 0.2s !important;
+}
+
+.letter-btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border-color: rgba(139, 69, 19, 0.4) !important;
+  color: rgba(60, 30, 15, 0.9) !important;
+}
+
+.letter-send-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #8b4513 0%, #a0522d 100%);
+  color: white;
+  border: none;
+  padding: 8px 22px;
+  border-radius: 20px;
+  font-family: 'Caveat', cursive;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(139, 69, 19, 0.3);
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  letter-spacing: 0.5px;
+}
+
+.letter-send-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #a0522d 0%, #8b4513 100%);
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(139, 69, 19, 0.4);
+}
+
+.letter-send-btn:active:not(:disabled) {
+  transform: scale(0.95);
+  box-shadow: 0 2px 8px rgba(139, 69, 19, 0.3);
+}
+
+.letter-send-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.send-loading {
+  font-style: italic;
+}
+
+/* ==================== MAIL DETAIL PANEL (Letter Read) ==================== */
+.mail-detail-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: linear-gradient(135deg, rgba(200, 160, 100, 0.08) 0%, rgba(180, 140, 80, 0.05) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.mail-detail-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 0%, rgba(255, 200, 150, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 100%, rgba(200, 150, 100, 0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Letter read (MailView) */
+.letter-read {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.letter-read-topbar {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  gap: 4px;
+  background: rgba(253, 246, 227, 0.6);
+  border-bottom: 1px solid rgba(139, 110, 90, 0.12);
+  flex-shrink: 0;
+}
+
+.letter-back-btn {
+  color: rgba(100, 60, 30, 0.5) !important;
+  border-radius: 8px !important;
+}
+
+.letter-back-btn:hover {
+  color: rgba(60, 30, 15, 0.9) !important;
+  background: rgba(139, 69, 19, 0.06) !important;
+}
+
+.letter-read-actions { margin-left: auto; }
+
+.letter-delete-btn {
+  color: rgba(180, 80, 80, 0.5) !important;
+  border-radius: 8px !important;
+}
+
+.letter-delete-btn:hover {
+  color: #c05050 !important;
+  background: rgba(192, 80, 80, 0.08) !important;
+}
+
+/* Empty state */
+.letter-read-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 16px;
+}
+
+.empty-mail-icon {
+  color: rgba(139, 90, 60, 0.25);
+}
+
+.empty-hint {
+  font-size: 20px;
+  color: rgba(139, 90, 60, 0.4);
+  font-style: italic;
+}
+
+/* Received letter card */
+.received-letter {
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+  padding: 0 28px;
+}
+
+/* Wax seal */
+.wax-seal {
+  position: absolute;
+  top: 28px;
+  right: 32px;
+  width: 48px;
+  height: 48px;
+  z-index: 5;
+}
+
+.seal-inner {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #c04040, #8b2020);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 3px 10px rgba(139, 32, 32, 0.4),
+    inset 0 1px 3px rgba(255,255,255,0.2),
+    inset 0 -2px 4px rgba(0,0,0,0.2);
+  transform: rotate(12deg);
+}
+
+.seal-inner svg {
+  opacity: 0.9;
+}
+
+/* Received header */
+.received-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-top: 32px;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+.received-from-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.from-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rabbit-light), var(--rabbit-blue));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(91, 143, 212, 0.3);
+}
+
+.from-details { display: flex; flex-direction: column; gap: 2px; }
+
+.from-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(60, 30, 15, 0.9);
+}
+
+.from-meta {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 11px;
+  color: rgba(139, 90, 60, 0.5);
+}
+
+.received-date {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.date-main {
+  font-size: 15px;
+  color: rgba(100, 60, 30, 0.7);
+}
+
+.date-sub {
+  font-size: 12px;
+  color: rgba(139, 90, 60, 0.4);
+  font-style: italic;
+}
+
+/* Subject */
+.received-subject {
+  font-size: 26px;
+  font-weight: 700;
+  color: rgba(60, 30, 15, 0.9);
+  line-height: 1.3;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+/* Divider */
+.letter-divider {
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(139, 69, 19, 0.2) 20%,
+    rgba(139, 69, 19, 0.4) 50%,
+    rgba(139, 69, 19, 0.2) 80%,
+    transparent 100%
+  );
+  margin-bottom: 16px;
+}
+
+/* Body */
+.received-body-wrapper {
+  padding-bottom: 20px;
+}
+
+.letter-body-greeting {
+  font-size: 20px;
+  color: rgba(100, 60, 30, 0.65);
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+.received-body {
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  line-height: 38px;
+  color: rgba(44, 30, 22, 0.88);
+  white-space: pre-wrap;
+  word-break: break-word;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 36px,
+    rgba(139, 69, 19, 0.12) 37px,
+    rgba(139, 69, 19, 0.12) 38px
+  );
+  background-attachment: local;
+  padding: 4px 0;
+  margin: 0;
+}
+
+/* Footer */
+.received-footer {
+  padding: 16px 0 28px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.footer-end-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.end-ornament {
+  color: rgba(139, 69, 19, 0.3);
+}
+
+.footer-sign-off {
+  font-size: 18px;
+  color: rgba(100, 60, 30, 0.6);
+  font-style: italic;
+  text-align: right;
+  line-height: 1.5;
+}
+
+/* ==================== SETTINGS ==================== */
+.settings-page {
+  padding: 32px;
+  font-family: 'Crimson Text', serif;
+}
+
+.settings-page h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--wood-dark);
+  margin-bottom: 16px;
+}
+
+/* ==================== SCROLLBAR ==================== */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(139, 110, 90, 0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(139, 110, 90, 0.5); }
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.spin { animation: spin 1s linear infinite; }
+
+/* ==================== ANT OVERRIDES ==================== */
+.ant-btn-primary {
+  background: var(--warm-orange) !important;
+  border-color: var(--warm-orange) !important;
+  font-family: 'Noto Sans SC', sans-serif !important;
+  font-weight: 500 !important;
+  border-radius: 8px !important;
+}
+
+.ant-btn-primary:hover {
+  background: var(--wood-mid) !important;
+  border-color: var(--wood-mid) !important;
+}
+
+.ant-btn-default {
+  background: var(--cream) !important;
+  border-color: rgba(139, 110, 90, 0.3) !important;
+  color: var(--ink) !important;
+  border-radius: 8px !important;
+}
+
+.ant-btn-default:hover {
+  border-color: var(--warm-orange) !important;
+  color: var(--warm-orange) !important;
+}
+
+.ant-pagination-item-active {
+  border-color: var(--warm-orange) !important;
+}
+
+.back-btn {
+  color: rgba(100, 60, 30, 0.4) !important;
+  border-radius: 6px !important;
+}
+
+.back-btn:hover {
+  color: rgba(60, 30, 15, 0.8) !important;
+  background: rgba(139, 69, 19, 0.06) !important;
+}
+
+.text-muted { color: var(--ink-faded); }
+
+/* Utility */
+.mb-4 { margin-bottom: 16px; }
+
+/* Ant alert */
+.ant-alert-error {
+  background: rgba(232, 160, 160, 0.1) !important;
+  border-color: rgba(196, 112, 112, 0.3) !important;
+  border-radius: 8px !important;
+}
+
+/* Ant message */
+.ant-message-notice-content {
+  background: var(--parchment) !important;
+  border: 1px solid rgba(139, 110, 90, 0.2) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15) !important;
+  color: var(--ink) !important;
+  font-family: 'Noto Sans SC', sans-serif !important;
+}
